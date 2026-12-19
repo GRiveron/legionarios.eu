@@ -94,6 +94,13 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4vw,44px);line-
 code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .card code{background:#0d0a0a;border:1px solid var(--line);padding:1px 7px;border-radius:6px;color:var(--gold-l);font-size:14px}
 
+.maptitle{font-family:var(--serif);font-size:22px;color:#fff;margin:44px 0 16px}
+.map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.map li{background:#150e0e;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.map b{font-family:var(--serif);color:var(--gold-l);letter-spacing:.04em}
+.map span{color:var(--muted);font-size:14px;line-height:1.45}
+.check{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--text);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:#b3121b}
 /* Camp section */
 .camp{background:linear-gradient(180deg,var(--bg),#170e0e 25%,#170e0e 75%,var(--bg))}
 .split{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
@@ -122,8 +129,8 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .btn-line:hover{background:rgba(224,176,74,.1);color:var(--gold-l)}
 
 /* Laws */
-.laws{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.law{display:flex;gap:16px;padding:24px;border-radius:16px;background:#150e0e;border:1px solid var(--line)}
+.laws{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.law{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:16px;background:#150e0e;border:1px solid var(--line)}
 .law .rn{flex:none;font-family:var(--serif);font-weight:900;font-size:28px;color:var(--red);min-width:42px;color:#e0525a}
 .law h3{margin:0 0 4px;font-size:18px;color:#fff}
 .law p{margin:0;color:var(--muted);font-size:15px}
@@ -227,14 +234,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <article class="card">
         <span class="num">II</span><span class="rank">Em marcha</span>
         <h3>Entra no servidor</h3>
-        <p>Carrega em “Entrar na Legião” ou liga-te à mão a <code>ts.legionarios.eu</code>, porta <code>9987</code>.</p>
+        <p>Carrega em “Entrar na Legião” ou liga-te a <code>ts.legionarios.eu</code>. Chegas à <b>Receção</b>, o ponto de encontro.</p>
       </article>
       <article class="card">
         <span class="num">III</span><span class="rank">Legionário</span>
-        <h3>Ergue o teu canal</h3>
-        <p>Cria um canal só para a tua equipa e chama-os com um link direto. Vê como em baixo.</p>
+        <h3>Junta a tua tropa</h3>
+        <p>Entra numa sala da <b>Arena</b> ou monta um canal só teu em <b>Acampamentos Temporários</b>.</p>
       </article>
     </div>
+    <h3 class="maptitle">Mapa do servidor</h3>
+    <ul class="map">
+      <li><b>Receção</b><span>Onde chegas. Regras e ajuda logo abaixo.</span></li>
+      <li><b>Acampamentos</b><span>Cria aqui o canal da tua equipa.</span></li>
+      <li><b>Arena</b><span>Salas por tipo de jogo: FPS, Battle Royale, MOBA, MMO…</span></li>
+      <li><b>Fórum</b><span>Taberna, Música e Cinema.</span></li>
+      <li><b>Legiões</b><span>Canais permanentes dos clãs.</span></li>
+      <li><b>Descanso</b><span>Termas (AFK) e staff.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -247,14 +263,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div>
       <p class="kicker">O teu acampamento</p>
       <h2 id="t-camp">Cria o teu próprio canal</h2>
-      <p class="sub" style="margin-bottom:28px">Dentro do servidor, qualquer legionário pode montar um canal para a sua equipa.</p>
+      <p class="sub" style="margin-bottom:28px">Os canais das equipas nascem todos num só sítio: <b>Acampamentos Temporários</b>.</p>
       <ol class="steps">
-        <li><div><b>Clica com o botão direito</b> <span>no nome do servidor (ou num canal) e escolhe <em>Criar canal</em>.</span></div></li>
-        <li><div><b>Dá-lhe um nome</b> <span>— por exemplo o nome do teu clã ou do jogo. Uma palavra-passe é opcional.</span></div></li>
-        <li><div><b>Escolhe “Temporário”</b> <span>e confirma. Ficas automaticamente como administrador do canal.</span></div></li>
+        <li><div><b>Entra em Acampamentos Temporários</b> <span>— duplo clique no canal, na secção ACAMPAMENTOS.</span></div></li>
+        <li><div><b>Botão direito em Acampamentos Temporários</b> <span>→ <em>Criar subcanal</em>.</span></div></li>
+        <li><div><b>Dá-lhe um nome e marca “Temporário”</b> <span>— palavra-passe opcional. Ficas como <em>Tribuno</em> (dono) do canal.</span></div></li>
         <li><div><b>Chama a tropa</b> <span>— gera o link ao lado e partilha-o no Discord, WhatsApp ou onde quiseres.</span></div></li>
       </ol>
-      <p class="note"><strong>Canais temporários</strong> desaparecem sozinhos quando o último legionário sai. Queres um canal permanente para o teu clã? <a href="#contacto">Fala connosco</a>.</p>
+      <p class="note"><strong>Só dá para criar canais dentro de Acampamentos Temporários</strong>, e desaparecem sozinhos quando o último sai. Canal permanente para o teu clã? <a href="#contacto">Pede o teu estandarte</a>.</p>
     </div>
 
     <form class="forge" id="forge" aria-labelledby="t-forge" onsubmit="return false">
@@ -264,6 +280,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <label for="chan">Nome do canal</label>
         <input id="chan" type="text" autocomplete="off" placeholder="ex.: Coorte Alfa" maxlength="80">
       </div>
+      <label class="check"><input id="inCamp" type="checkbox" checked> O canal está em Acampamentos Temporários</label>
       <div class="field">
         <label for="nick">Alcunha de quem entra (opcional)</label>
         <input id="nick" type="text" autocomplete="off" placeholder="ex.: Maximus" maxlength="30">
@@ -273,7 +290,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <a class="btn btn-red btn-sm" id="open" href="ts3server://ts.legionarios.eu?port=9987">Abrir no TeamSpeak</a>
         <button class="btn btn-line btn-sm" type="button" id="copyLink">Copiar link</button>
       </div>
-      <p style="font-size:14px;color:var(--dim)">Subcanais: usa uma barra, ex.: <span class="mono" style="color:var(--gold-l)">Jogos/CS2</span>. Nunca colocamos palavras-passe no link — partilha-a em privado.</p>
+      <p style="font-size:14px;color:var(--dim)">Para outro canal, desmarca a caixa e escreve o nome, ex.: <span class="mono" style="color:var(--gold-l)">Taberna</span>. A palavra-passe nunca vai no link — partilha-a em privado.</p>
     </form>
   </div>
 </section>
@@ -282,12 +299,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <p class="kicker">Leis da Legião</p>
     <h2 id="t-leis">Disciplina mantém a legião de pé</h2>
-    <p class="sub">Poucas regras, cumpridas por todos.</p>
+    <p class="sub">As mesmas do servidor. Quem não cumprir pode ser avisado, movido ou banido.</p>
     <div class="laws">
       <div class="law"><span class="rn">I</span><div><h3>Respeito</h3><p>Sem insultos, discriminação ou assédio. Discordar é normal; ofender não.</p></div></div>
-      <div class="law"><span class="rn">II</span><div><h3>Sem spam</h3><p>Nada de publicidade, mensagens repetidas ou links suspeitos.</p></div></div>
+      <div class="law"><span class="rn">II</span><div><h3>Sem spam</h3><p>Nada de publicidade, sons altos ou links suspeitos.</p></div></div>
       <div class="law"><span class="rn">III</span><div><h3>Cada canal tem dono</h3><p>Pede autorização antes de entrar num canal protegido.</p></div></div>
-      <div class="law"><span class="rn">IV</span><div><h3>Problemas? Reporta</h3><p>Escreve-nos e a equipa trata do assunto.</p></div></div>
+      <div class="law"><span class="rn">IV</span><div><h3>Nomes decentes</h3><p>Alcunhas e canais ofensivos são removidos.</p></div></div>
+      <div class="law"><span class="rn">V</span><div><h3>Problemas? Reporta</h3><p>Fala com a staff em <b>Pedidos e Suporte</b>.</p></div></div>
     </div>
   </div>
 </section>
@@ -336,11 +354,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       out = document.getElementById('out'), open = document.getElementById('open');
   function build(){
     var l = BASE, c = chan.value.trim(), n = nick.value.trim();
-    if (c) l += '&channel=' + encodeURIComponent(c);
+    if (c && inCamp.checked) c = 'Acampamentos Temporários/' + c;
+    if (c) l += '&channel=' + c.split('/').map(encodeURIComponent).join('/');
     if (n) l += '&nickname=' + encodeURIComponent(n);
     out.textContent = l; open.href = l; return l;
   }
-  chan.addEventListener('input', build); nick.addEventListener('input', build);
+  var inCamp = document.getElementById('inCamp');
+  chan.addEventListener('input', build); nick.addEventListener('input', build); inCamp.addEventListener('change', build);
   document.getElementById('copyLink').addEventListener('click', function(){ copy(build()); });
 
   // Pre-fill from page address, e.g. legionarios.eu/#canal=Coorte%20Alfa
